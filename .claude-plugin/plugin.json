@@ -1,0 +1,11 @@
+{
+  "name": "casino",
+  "displayName": "ClaudeCasino",
+  "version": "0.1.0",
+  "description": "Free-to-play casino inside Claude Code. Play blackjack, poker, roulette, craps and more against Claude subagents you pick by skill level.",
+  "author": { "name": "Lucian Lonsdale", "url": "https://github.com/LUCLO5" },
+  "repository": "https://github.com/LUCLO5/ClaudeCasino",
+  "homepage": "https://github.com/LUCLO5/ClaudeCasino",
+  "license": "MIT",
+  "keywords": ["casino", "games", "poker", "blackjack", "subagents"]
+}

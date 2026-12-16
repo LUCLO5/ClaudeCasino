@@ -1,0 +1,16 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "mcp__plugin_casino_table__(look|act)",
+        "hooks": [{ "type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/server/main.py", "hook"], "timeout": 15 }]
+      }
+    ],
+    "SubagentStop": [
+      {
+        "matcher": "^casino:(beginner|intermediate|expert)$",
+        "hooks": [{ "type": "command", "command": "python3", "args": ["${CLAUDE_PLUGIN_ROOT}/server/main.py", "hook"], "timeout": 15 }]
+      }
+    ]
+  }
+}

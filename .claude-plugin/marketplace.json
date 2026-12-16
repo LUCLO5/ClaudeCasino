@@ -1,0 +1,8 @@
+{
+  "name": "casino-floor",
+  "description": "Free-to-play casino games for Claude Code",
+  "owner": { "name": "Lucian Lonsdale", "url": "https://github.com/LUCLO5" },
+  "plugins": [
+    { "name": "casino", "source": "./", "description": "Blackjack, poker, roulette, craps and more against Claude subagents" }
+  ]
+}
