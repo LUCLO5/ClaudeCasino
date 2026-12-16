@@ -1,7 +1,7 @@
 # ClaudeCasino design
 
 ## Intent
-Play casino games inside Claude Code against opponents that feel like different people. The hook is the burn: a bot bets tokens, thinking spends them, and beating it wins you what's left.
+Play casino games inside Claude against opponents that feel like different people. The hook is the burn: a bot bets tokens, thinking spends them, and beating it wins you what's left.
 
 ## Goals
 - Eight main casino games, each started by one command.
@@ -20,6 +20,8 @@ Not goals: real money, online play, or refunding Claude usage (a plugin can't).
 - `agents/` are the bots. Their only tools are `look` and `act`.
 - Each bot turn gets a one-time ticket tied to one seat. A hook refuses `look` and `act` to anyone but a casino bot.
 - When a bot stops, a second hook adds up the output tokens in its transcript and files them under its ticket. Rounds settle only when the dealer calls `next`, after every count is in.
+
+- The Claude app skips a plugin's server, agents and hooks, and gives each skill only its own folder. So `tools/bundle.py` copies the engine into every skill, and `cli.py` runs it as a plain command. A test fails if the copies fall behind.
 
 ## Rules specific to this casino
 - The player starts with 10,000 chips and gets a free 10,000 when under 100.

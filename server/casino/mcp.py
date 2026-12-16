@@ -66,7 +66,7 @@ def handle(msg):
     m, params = msg.get("method"), msg.get("params") or {}
     if m == "initialize":
         return {"protocolVersion": params.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}},
-                "serverInfo": {"name": "casino", "version": "0.1.0"}}
+                "serverInfo": {"name": "casino", "version": "0.2.0"}}
     if m == "tools/list":
         return {"tools": [{"name": k, "description": d, "inputSchema": s} for k, (d, s, _) in TOOLS.items()]}
     if m == "tools/call":

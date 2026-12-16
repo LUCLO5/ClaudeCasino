@@ -1,4 +1,4 @@
-import json, os, random, sys, tempfile, unittest
+import json, os, random, re, shutil, subprocess, sys, tempfile, unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).parents[1] / "server"))
@@ -444,6 +444,63 @@ class Plumbing(Base):
         row = lambda i, n: json.dumps({"message": {"role": "assistant", "id": i, "usage": {"output_tokens": n}}})
         f.write_text("\n".join([row("a", 1), row("a", 60), row("b", 40), json.dumps({"message": {"role": "user"}}), "junk"]))
         self.assertEqual(hook.count(f), 100)
+
+
+class Standalone(unittest.TestCase):
+    """The Claude app gives a skill only its own folder, so each must work alone."""
+    ROOT = Path(__file__).resolve().parents[1]
+    OPEN = {"blackjack": "100", "poker": "deal", "roulette": "100 on red", "craps": "100 on pass", "baccarat": "100 on banker",
+            "slots": None, "video-poker": "100", "three-card-poker": "100"}
+
+    def test_bundles_match_the_engine(self):
+        sys.path.insert(0, str(self.ROOT / "tools"))
+        import bundle
+        want = bundle.files()
+        for d in bundle.skills():
+            got = {f.relative_to(d / "scripts").as_posix(): f.read_bytes()
+                   for f in (d / "scripts").rglob("*") if f.is_file() and "__pycache__" not in f.parts}
+            self.assertEqual(got, want, f"{d.name}: run python3 tools/bundle.py")
+
+    def test_every_skill_plays_a_round_alone(self):
+        for skill in self.OPEN:
+            with self.subTest(skill), tempfile.TemporaryDirectory() as tmp:
+                alone = Path(tmp) / "my skill"
+                shutil.copytree(self.ROOT / "skills" / skill, alone)
+                env = {**os.environ, "CASINO_DATA": str(Path(tmp) / "data")}
+                env.pop("PYTHONPATH", None)
+
+                def run(*a, ok=True):
+                    r = subprocess.run([sys.executable, str(alone / "scripts/play.py"), *a], env=env, cwd=tmp,
+                                       capture_output=True, text=True)
+                    self.assertEqual(r.returncode == 0, ok, r.stdout + r.stderr)
+                    return r.stdout
+                text = (alone / "SKILL.md").read_text()
+                game = re.search(r'scripts/play.py" sit (\S+)', text)[1]
+                out = run("sit", game, "beginner:500:Ruby", "expert")
+                self.assertIn("HOW TO DEAL", out)
+                self.assertIn(str(alone / "scripts/play.py"), out)
+                self.assertNotIn("{cmd}", out)
+                opening = self.OPEN[skill] or "100 on " + re.search(r"(?i)cherry|classic|diamond|\w+(?= machine)", out + text)[0]
+                out = run("play", opening)
+                looked = 0
+                for _ in range(60):
+                    if "ROUND OVER" in out:
+                        break
+                    tickets = re.findall(r"(beginner|expert), model (?:haiku|opus), ticket (\w+)", out)
+                    if tickets:
+                        for level, t in tickets:
+                            seen = run("look", t)
+                            self.assertIn("first time" if level == "beginner" else "for a living", seen)
+                            looked += 1
+                        out = run("next", "--skip")
+                    else:
+                        self.assertIn("YOUR TURN", out)
+                        moves = {"blackjack": "stand", "poker": "fold", "video-poker": "hold none", "craps": "roll"}
+                        out = run("play", moves.get(skill, "fold"))
+                self.assertIn("ROUND OVER", out)
+                self.assertTrue(looked)
+                self.assertIn("NOT ALLOWED", run("look", "deadbeef", ok=False))
+                run("cashier")
 
 
 if __name__ == "__main__":

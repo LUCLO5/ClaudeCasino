@@ -1,10 +1,20 @@
 # ClaudeCasino
 
-A free-to-play casino that runs inside Claude Code. Pick a game, fill the table with Claude subagents at the skill level you want, and run up a bankroll.
+A free-to-play casino that runs inside Claude. Pick a game, fill the table with Claude subagents at the skill level you want, and run up a bankroll.
 
 Chips have no cash value. There's nothing to buy, win or cash out.
 
 ## Install
+
+### Claude app
+
+1. Go to [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add marketplace** and enter `LUCLO5/ClaudeCasino`.
+2. Add the **casino** plugin.
+3. Start a new chat and say "Claude casino, blackjack, 2 beginners and an expert".
+
+Code execution has to be on, because a script deals the cards.
+
+### Claude Code
 
 You need [Claude Code](https://code.claude.com) and Python 3.9 or newer, available as `python3`. There are no other dependencies.
 
@@ -33,9 +43,20 @@ Restart Claude Code, then open a table:
 | `/casino:video-poker` | 9/6 Jacks or Better |
 | `/casino:three-card-poker` | Ante and play, with optional pair plus |
 
+## Claude app or Claude Code?
+
+Every game works in both. The app ignores a plugin's server, agents and hooks, so there each skill runs its own copy of the casino.
+
+| | Claude app | Claude Code |
+|---|---|---|
+| Bots | Subagents if the chat has them, otherwise Claude plays each seat in turn | Always separate subagents |
+| Tokens burned | Estimated | Measured |
+| Bots' cards | Claude is told not to peek | A hook blocks peeking |
+| Bankroll | May reset in a new chat | Saved between sessions |
+
 ## The bots
 
-Seat up to five. Each one is a separate Claude subagent that sees only its own seat.
+Seat up to five. In Claude Code, each one is a separate Claude subagent that sees only its own seat.
 
 | Level | Model | Default bet | How it plays |
 |---|---|---|---|
@@ -61,19 +82,20 @@ You collect          +4,860
 - Side pots shrink when your bankroll can't cover them.
 - In poker, the bot's bet is its stack. When you win a pot, each losing bot's burn comes out of what it put in.
 
-If Claude Code doesn't report a bot's token count, the casino uses a typical figure and marks it "(estimated)".
+If a bot's token count isn't available, the casino uses a typical figure and marks it "(estimated)".
 
 **These are play tokens.** Bots use your real Claude usage to play, and winning doesn't give any of it back. Experts cost the most, and poker uses the most turns.
 
 ## Fair play
 
-Code shuffles, deals, rolls and pays, so Claude can't make up a card. The dealer never receives a bot's hidden cards, and a hook blocks it from asking for them. The save file does sit on your own computer, so a determined cheat could open it.
+Code shuffles, deals, rolls and pays, so Claude can't make up a card. In Claude Code, the dealer never receives a bot's hidden cards, and a hook blocks it from asking for them. In the app that's an instruction, not a block. The save file does sit on your own computer, so a determined cheat could open it.
 
-Your bankroll is saved between sessions. Uninstalling the plugin deletes it unless you keep the plugin's data.
+In Claude Code, your bankroll is saved between sessions. Uninstalling the plugin deletes it unless you keep the plugin's data.
 
 ## Development
 
 ```
+python3 tools/bundle.py                     # after changing server/ or agents/
 python3 -m unittest tests/test_casino.py
 claude --plugin-dir .
 ```
