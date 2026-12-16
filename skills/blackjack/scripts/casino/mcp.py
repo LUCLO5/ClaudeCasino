@@ -8,7 +8,7 @@ S, I, B = {"type": "string"}, {"type": "integer"}, {"type": "boolean"}
 
 DEALING = """HOW TO DEAL
 1. Show the table text in a code block, then one or two short lines as the dealer. Never change, add or guess a card or number.
-2. On YOUR TURN, ask the player for their move and wait. Never choose for them. Pass it to `play`.
+2. On YOUR TURN, ask the player for their move and wait. If you have a tool for multiple-choice questions, offer the legal moves (or a few sensible bets) as choices. Never choose for them. Pass it to `play`.
 3. On BOTS TO ACT, start one agent per line, using the agent type shown and the prompt "Ticket XXXXXXXX. Take your turn." and nothing else. Set run_in_background to false so you wait for them. If several are listed, start them all in the same message.
 4. Then call `next`. It moves the game along and settles up. Repeat until ROUND OVER, then offer another round.
 5. If a bot finishes without moving, call `next` with skip_waiting true and the house plays it safe for them.
@@ -66,7 +66,7 @@ def handle(msg):
     m, params = msg.get("method"), msg.get("params") or {}
     if m == "initialize":
         return {"protocolVersion": params.get("protocolVersion", "2025-06-18"), "capabilities": {"tools": {}},
-                "serverInfo": {"name": "casino", "version": "0.2.0"}}
+                "serverInfo": {"name": "casino", "version": "0.3.0"}}
     if m == "tools/list":
         return {"tools": [{"name": k, "description": d, "inputSchema": s} for k, (d, s, _) in TOOLS.items()]}
     if m == "tools/call":

@@ -10,7 +10,7 @@ Chips have no cash value. There's nothing to buy, win or cash out.
 
 1. Go to [Customize > Plugins](https://claude.ai/customize/plugins), choose **Add marketplace** and enter `LUCLO5/ClaudeCasino`.
 2. Add the **casino** plugin.
-3. Start a new chat and say "Claude casino, blackjack, 2 beginners and an expert".
+3. Start a new chat and type `/casino`.
 
 Code execution has to be on, because a script deals the cards.
 
@@ -23,9 +23,10 @@ You need [Claude Code](https://code.claude.com) and Python 3.9 or newer, availab
 /plugin install casino@casino-floor
 ```
 
-Restart Claude Code, then open a table:
+Restart Claude Code, then open the menu, or go straight to a table:
 
 ```
+/casino
 /casino:blackjack 2 beginners and an expert
 ```
 
@@ -33,7 +34,7 @@ Restart Claude Code, then open a table:
 
 | Command | Game |
 |---|---|
-| `/casino:lobby` | Your bankroll, stats and free rebuys |
+| `/casino` | A menu: pick the game, the bots, their skill and their bets. Also your bankroll and free rebuys |
 | `/casino:blackjack` | Six decks, dealer stands on 17, blackjack pays 3:2 |
 | `/casino:poker` | No-limit Texas Hold'em cash game |
 | `/casino:roulette` | European wheel with a single zero |

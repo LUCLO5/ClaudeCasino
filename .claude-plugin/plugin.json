@@ -1,7 +1,7 @@
 {
   "name": "casino",
   "displayName": "ClaudeCasino",
-  "version": "0.2.0",
+  "version": "0.3.0",
   "description": "Free-to-play casino inside Claude. Play blackjack, poker, roulette, craps and more against Claude subagents you pick by skill level.",
   "author": { "name": "Lucian Lonsdale", "url": "https://github.com/LUCLO5" },
   "repository": "https://github.com/LUCLO5/ClaudeCasino",

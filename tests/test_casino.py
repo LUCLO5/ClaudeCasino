@@ -461,6 +461,11 @@ class Standalone(unittest.TestCase):
                    for f in (d / "scripts").rglob("*") if f.is_file() and "__pycache__" not in f.parts}
             self.assertEqual(got, want, f"{d.name}: run python3 tools/bundle.py")
 
+    def test_menu_names_real_games(self):
+        text = (self.ROOT / "skills/casino/SKILL.md").read_text()
+        names = re.search(r"Names for `sit`: (.*)\.", text)[1].split(", ")
+        self.assertEqual(sorted(names), sorted(core.GAMES))
+
     def test_every_skill_plays_a_round_alone(self):
         for skill in self.OPEN:
             with self.subTest(skill), tempfile.TemporaryDirectory() as tmp:

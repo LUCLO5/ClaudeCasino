@@ -11,7 +11,7 @@ MODELS = {"beginner": "haiku", "intermediate": "sonnet", "expert": "opus"}
 
 DEALING = """HOW TO DEAL
 1. Show the table text in a code block, then one or two short lines as the dealer. Never change, add or guess a card or number.
-2. On YOUR TURN, ask the player for their move and stop there. Never choose for them. Then run: {cmd} play "THEIR MOVE"
+2. On YOUR TURN, ask the player for their move and stop there. If you have a tool for multiple-choice questions, offer the legal moves (or a few sensible bets) as choices. Never choose for them. Then run: {cmd} play "THEIR MOVE"
 3. On BOTS TO ACT, every bot listed needs a turn.
    If you can start subagents, start one for each bot, all in the same message, on the model shown if you can choose it, and wait for them (run_in_background false). Give each only this prompt, with its own ticket:
    "You're a player at a play-chip casino table. Run: {cmd} look TICKET  It tells you how you play, your seat and your legal moves. Then run: {cmd} act TICKET "MOVE" --say "optional short table talk"  Repeat act if it's still your turn. Read no other files. When your turn is over, reply with just: done"
